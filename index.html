@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="calma">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProcastinatiOFF — Recupera tu atención sin regalar tu privacidad</title>
+  <meta name="description" content="Sistema libre y multiplataforma que bloquea el uso indiscriminado de tus dispositivos hasta que cumples tus metas del día. 100% local, cero servidores, cero telemetría.">
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM TOKENS (DESIGN.md & diseno/01-calma/design.md)
+       WCAG 2.2 AA / AAA Verified Ratios
+       ========================================================================== */
+    :root,
+    [data-theme="calma"] {
+      --bg: #F5F7F5;
+      --surface: #FFFFFF;
+      --chrome: #EEF1EF;
+      --text: #172321;
+      --muted: #64736F;
+      --accent: #087C70;
+      --accent-pressed: #0E625B;
+      --on-accent: #FFFFFF;
+      --accent-soft: #DDF3ED;
+      --track: #E6EBE8;
+      --border: #E6EBE8;
+      --border-subtle: #D5DCD8;
+      --danger: #B3403C;
+      --danger-soft: #FDE8E7;
+      --success: #198754;
+      --on-success: #FFFFFF;
+      --success-soft: #E2F5EA;
+      --warning: #E9A23B;
+      --on-warning: #172321;
+      --warning-soft: #FEF4E3;
+      --info: #4386C6;
+      
+      --radius-card: 16px;
+      --radius-btn: 9999px;
+      --radius-badge: 9999px;
+      --radius-sm: 8px;
+
+      --body-weight: 400;
+      --title-weight: 700;
+      --display-weight: 800;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --theme-glow: rgba(8, 124, 112, 0.08);
+      color-scheme: light;
+    }
+
+    [data-theme="nocturno"] {
+      --bg: #0E1320;
+      --surface: #161D2E;
+      --chrome: #0B0F1A;
+      --text: #ECEFF7;
+      --muted: #A9B3C7;
+      --accent: #F5B544;
+      --accent-pressed: #ECEFF7;
+      --on-accent: #1A1300;
+      --accent-soft: #2A3348;
+      --track: #2A3348;
+      --border: #2A3348;
+      --border-subtle: #242D40;
+      --danger: #FCA5A5;
+      --danger-soft: #381E24;
+      --success: #198754;
+      --on-success: #FFFFFF;
+      --success-soft: #143525;
+      --warning: #F5B544;
+      --on-warning: #1A1300;
+      --warning-soft: #332612;
+      --info: #4386C6;
+
+      --radius-card: 20px;
+      --radius-btn: 9999px;
+      --radius-badge: 9999px;
+      --radius-sm: 10px;
+
+      --body-weight: 500;
+      --title-weight: 800;
+      --display-weight: 800;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --theme-glow: rgba(245, 181, 68, 0.08);
+      color-scheme: dark;
+    }
+
+    /* Base Reset & 4-point spacing grid */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-weight: var(--body-weight);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease;
+      overflow-x: hidden;
+    }
+
+    /* Focus accessibility */
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    [data-theme="nocturno"] :focus-visible {
+      outline-offset: 3px;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      color: var(--text);
+      font-weight: var(--title-weight);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      line-height: 1.15;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    p.lead {
+      font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    /* Section Wrapper */
+    section {
+      padding: 80px 0;
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 48px auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 12px;
+      background: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: var(--radius-badge);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      border-radius: var(--radius-btn);
+      min-height: 48px;
+      padding: 0 24px;
+      transition: all 180ms ease;
+      text-align: center;
+      user-select: none;
+    }
+
+    .btn-lg {
+      min-height: 56px;
+      padding: 0 32px;
+      font-size: 1.05rem;
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 16px;
+      font-size: 0.85rem;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--on-accent);
+    }
+    .btn-primary:hover {
+      background-color: var(--accent-pressed);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-subtle);
+    }
+    .btn-secondary:hover {
+      background-color: var(--chrome);
+      border-color: var(--accent);
+    }
+
+    .btn-tonal {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+    [data-theme="nocturno"] .btn-tonal {
+      color: var(--text);
+    }
+    .btn-tonal:hover {
+      filter: brightness(0.95);
+    }
+
+    .btn-danger-text {
+      background: transparent;
+      color: var(--danger);
+      font-weight: 600;
+      padding: 0 12px;
+    }
+    .btn-danger-text:hover {
+      text-decoration: underline;
+    }
+
+    /* Badges & Chips */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 10px;
+      border-radius: var(--radius-badge);
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1.5;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .badge-unlocks {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    [data-theme="nocturno"] .badge-unlocks {
+      color: var(--text);
+    }
+    .badge-habit {
+      background: var(--chrome);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .badge-done {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+    .badge-pending {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    /* Header Nav */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      transition: background-color 300ms ease, border-color 300ms ease;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.01em;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.925rem;
+      font-weight: 500;
+      transition: color 150ms ease;
+    }
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Theme Switcher Widget */
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--chrome);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: var(--radius-btn);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 180ms ease;
+    }
+    .theme-toggle-btn:hover {
+      border-color: var(--accent);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      transition: background-color 300ms ease, border-color 300ms ease;
+      position: relative;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 72px 0 64px 0;
+      background: radial-gradient(circle at 50% 0%, var(--theme-glow), transparent 70%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .hero-title {
+      font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+      line-height: 1.12;
+      font-weight: 800;
+    }
+    .hero-title span.highlight {
+      color: var(--accent);
+    }
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .hero-trust-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    .hero-trust-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero-trust-item svg {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Mockup App Widget in Hero */
+    .app-mockup-wrapper {
+      position: relative;
+    }
+    .app-window {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.06);
+    }
+    [data-theme="nocturno"] .app-window {
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+    }
+    .app-titlebar {
+      height: 40px;
+      background: var(--chrome);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .window-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--border-subtle);
+    }
+    .app-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* App Status Banner */
+    .status-card {
+      background: var(--chrome);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius-card) - 4px);
+      padding: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .status-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    [data-theme="nocturno"] .status-icon-box {
+      color: var(--accent);
+    }
+    .status-info {
+      flex: 1;
+    }
+    .status-header-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .status-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .status-chips {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 14px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* Goal Items in Mockup */
+    .goal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .goal-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius-card) - 6px);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .goal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .goal-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .goal-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .goal-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .goal-bar {
+      flex: 1;
+      height: 8px;
+      background: var(--track);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .goal-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 4px;
+      transition: width 300ms ease;
+    }
+    .goal-value {
+      font-size: 0.8rem;
+      color: var(--muted);
+      min-width: 75px;
+      text-align: right;
+    }
+
+    /* App Mockup Sync Footer */
+    .app-sync-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.775rem;
+      color: var(--muted);
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .sync-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    /* Mockup Interactive Controls */
+    .mockup-controls {
+      margin-top: 14px;
+      padding: 12px 16px;
+      background: var(--chrome);
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.825rem;
+    }
+    .mockup-controls span {
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .state-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .state-pill-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-btn);
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+    .state-pill-btn.active {
+      background: var(--accent);
+      color: var(--on-accent);
+      border-color: var(--accent);
+    }
+
+    /* Feature Grid (Cómo Funciona / Ciclo del Día) */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .step-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 28px;
+      border-radius: var(--radius-card);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color 200ms ease;
+    }
+    .step-card:hover {
+      border-color: var(--accent);
+    }
+    .step-number {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: var(--radius-badge);
+    }
+    .step-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .step-card p {
+      font-size: 0.925rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Comparison Table: ProcastinatiOFF vs Bloqueadores Tradicionales */
+    .table-container {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      background: var(--surface);
+    }
+    table.comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    table.comparison-table th, 
+    table.comparison-table td {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    table.comparison-table th {
+      background: var(--chrome);
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    table.comparison-table tr:last-child td {
+      border-bottom: none;
+    }
+    .col-highlight {
+      background: var(--accent-soft);
+      font-weight: 600;
+      color: var(--text);
+    }
+    [data-theme="nocturno"] .col-highlight {
+      background: #1a253a;
+    }
+    .check-yes {
+      color: var(--success);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .check-no {
+      color: var(--danger);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Verification Recipes Section */
+    .recipes-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 10px 22px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 180ms ease;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--on-accent);
+      border-color: var(--accent);
+    }
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      animation: fadeIn 250ms ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Security & Anti-Impulse 5 Methods */
+    .methods-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .method-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .method-number {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+    [data-theme="nocturno"] .method-number {
+      color: var(--text);
+    }
+    .method-card h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .method-card p {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Downloads Section */
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .download-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+    }
+    .download-card.featured {
+      border: 2px solid var(--accent);
+    }
+    .featured-ribbon {
+      position: absolute;
+      top: -12px;
+      right: 24px;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: var(--radius-badge);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .os-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .os-badge svg {
+      width: 28px;
+      height: 28px;
+      color: var(--accent);
+    }
+    .download-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .sha-box {
+      background: var(--chrome);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.725rem;
+      color: var(--muted);
+      word-break: break-all;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .btn-copy-sha {
+      background: none;
+      border: none;
+      color: var(--accent);
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .btn-copy-sha:hover {
+      background: var(--accent-soft);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 840px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      transition: border-color 150ms ease;
+    }
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      padding: 20px 24px;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .faq-question svg {
+      transition: transform 200ms ease;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+    .faq-item.open .faq-question svg {
+      transform: rotate(180deg);
+    }
+    .faq-answer {
+      display: none;
+      padding: 0 24px 20px 24px;
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    /* Anti-Guilt Philosophy Banner */
+    .philosophy-banner {
+      background: var(--chrome);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 40px;
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .philosophy-quote {
+      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+    .philosophy-author {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer.site-footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 60px 0 40px 0;
+      margin-top: 40px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr repeat(3, 1fr);
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .footer-col h5 {
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-col a:hover {
+      color: var(--accent);
+    }
+    .footer-bottom {
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.85rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-ctas {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn-lg {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#" class="brand-link" aria-label="ProcastinatiOFF Inicio">
+        <img src="logo.png" alt="ProcastinatiOFF Logo" class="brand-logo" width="38" height="38">
+        <span>ProcastinatiOFF</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#verificacion">Verificación local</a>
+        <a href="#privacidad">Privacidad</a>
+        <a href="#anti-impulso">Anti-impulso</a>
+        <a href="#descargas">Descargas</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Interactive Theme Switcher -->
+        <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Cambiar entre modo Calma y Nocturno">
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel">Modo Calma</span>
+        </button>
+
+        <a href="#descargas" class="btn btn-sm btn-primary">Descargar</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="eyebrow num">v0.1.0 · CÓDIGO ABIERTO · PRIVACIDAD RADICAL · MULTIPLATAFORMA</div>
+        <h1 class="hero-title">
+          Recupera tu atención <span class="highlight">sin regalar tu privacidad</span>.
+        </h1>
+        <p class="lead">
+          Bloquea el uso automático y sin sentido de tus pantallas hasta que cumplas tus metas del día. 
+          <strong>Sin servidores, sin cuentas, sin grabaciones</strong> y sin cuotas mensuales abusivas. 
+          Todo ocurre y se verifica directamente en tus dispositivos.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#descargas" class="btn btn-lg btn-primary">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Descargar para Windows / Linux
+          </a>
+          <a href="#simulador" class="btn btn-lg btn-secondary">
+            Probar simulador interactivo ↓
+          </a>
+        </div>
+
+        <div class="hero-trust-row">
+          <div class="hero-trust-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Cero servidores (P2P / LAN)</span>
+          </div>
+          <div class="hero-trust-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <span>Cámara sin permiso a Internet</span>
+          </div>
+          <div class="hero-trust-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/></svg>
+            <span>Anti-impulso matemático</span>
+          </div>
+          <div class="hero-trust-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Licencia MPL-2.0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- App Mockup in Calma / Nocturno -->
+      <div class="app-mockup-wrapper" id="simulador">
+        <div class="app-window" role="region" aria-label="Simulador interactivo de ProcastinatiOFF">
+          <div class="app-titlebar">
+            <div class="window-dots">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+            <span>ProcastinatiOFF — Hoy</span>
+            <span class="num" id="mockupClock">10:45 AM</span>
+          </div>
+
+          <div class="app-body">
+            <!-- Day Status -->
+            <div class="status-card" id="mockupStatusCard">
+              <div class="status-icon-box" id="mockupStatusIcon">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <div class="status-info">
+                <div class="status-header-line">
+                  <div class="status-title" id="mockupStatusTitle">Bloqueado · faltan 2 metas</div>
+                  <span class="badge badge-pending" id="mockupStateBadge">BLOQUEADO</span>
+                </div>
+                <p class="muted" style="font-size: 0.85rem; margin-top: 2px;" id="mockupStatusSubtitle">
+                  Completa tus metas clave para desbloquear todas las aplicaciones hasta la hora de dormir.
+                </p>
+                <div class="status-chips">
+                  <span class="chip num">🌙 Dormir a las 22:30</span>
+                  <span class="chip num" id="mockupPassesChip">🎟️ 2 de 3 permisos (5 min)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Goal Rows -->
+            <div class="goal-list">
+              <!-- Goal 1 -->
+              <div class="goal-row" id="goalRow1">
+                <div class="goal-top">
+                  <div class="goal-meta-left">
+                    <span class="goal-name">📖 Leer libro</span>
+                    <span class="badge badge-unlocks">Desbloquea</span>
+                  </div>
+                  <button class="btn btn-sm btn-tonal" id="btnGoal1Action" onclick="advanceGoal1()">
+                    Continuar lectura
+                  </button>
+                </div>
+                <div class="goal-progress-wrap">
+                  <div class="goal-bar" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+                    <div class="goal-bar-fill" id="goal1Bar" style="width: 40%;"></div>
+                  </div>
+                  <span class="goal-value num" id="goal1Text">12 de 30 min</span>
+                </div>
+              </div>
+
+              <!-- Goal 2 -->
+              <div class="goal-row" id="goalRow2">
+                <div class="goal-top">
+                  <div class="goal-meta-left">
+                    <span class="goal-name">🏃 Ejercicio</span>
+                    <span class="badge badge-unlocks">Desbloquea</span>
+                  </div>
+                  <button class="btn btn-sm btn-secondary" id="btnGoal2Action" onclick="advanceGoal2()">
+                    Completar
+                  </button>
+                </div>
+                <div class="goal-progress-wrap">
+                  <div class="goal-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                    <div class="goal-bar-fill" id="goal2Bar" style="width: 0%;"></div>
+                  </div>
+                  <span class="goal-value num" id="goal2Text">0 de 20 min</span>
+                </div>
+              </div>
+
+              <!-- Goal 3 -->
+              <div class="goal-row" id="goalRow3">
+                <div class="goal-top">
+                  <div class="goal-meta-left">
+                    <span class="goal-name">🥗 Comer sano</span>
+                    <span class="badge badge-habit">Hábito</span>
+                  </div>
+                  <span class="badge badge-pending">1 de 2</span>
+                </div>
+                <div class="goal-progress-wrap">
+                  <div class="goal-bar">
+                    <div class="goal-bar-fill" style="width: 50%;"></div>
+                  </div>
+                  <span class="goal-value num">Comida 1 reg.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Actions in Mockup -->
+            <div style="display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-top: 4px;">
+              <button class="btn btn-secondary btn-sm" onclick="useMockupPass()">
+                🎟️ Usar pase de 5 min
+              </button>
+              <button class="btn btn-danger-text btn-sm" onclick="alert('Botón de emergencia consciente: Requiere espera de 60 segundos y escribir motivo. No se bloquea para emergencias reales.')">
+                ⚠️ Emergencia (15 min)
+              </button>
+            </div>
+
+            <!-- Sync footer -->
+            <div class="app-sync-footer">
+              <div class="sync-indicator">
+                <span class="sync-dot"></span>
+                <span>Sincronizado con «Portátil Trabajo» (P2P LAN)</span>
+              </div>
+              <span class="num">Hace 1 min</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulator States Switcher -->
+        <div class="mockup-controls">
+          <span>Ver estado del sistema:</span>
+          <div class="state-pills">
+            <button class="state-pill-btn active" onclick="setSimState('BLOQUEADO')">Bloqueado</button>
+            <button class="state-pill-btn" onclick="setSimState('ENFOQUE')">Enfoque</button>
+            <button class="state-pill-btn" onclick="setSimState('PERMISO')">Permiso</button>
+            <button class="state-pill-btn" onclick="setSimState('LIBRE')">Libre</button>
+            <button class="state-pill-btn" onclick="setSimState('DORMIR')">Dormir</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filosofía Central: Acompaña, no vigila -->
+  <section style="padding: 40px 0;">
+    <div class="container">
+      <div class="philosophy-banner">
+        <p class="philosophy-quote">
+          “Una herramienta que acompaña, no que vigila. Sin culpa, sin patrones oscuros ni rachas tóxicas. El objetivo es que saltarse el compromiso sea lento, costoso y visible, no humillante.”
+        </p>
+        <p class="philosophy-author">
+          — Principio fundacional de ProcastinatiOFF (DESIGN.md)
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cómo Funciona: El Ciclo del Día -->
+  <section id="como-funciona">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">EL CICLO DEL DÍA</span>
+        <h2>Tu jornada, bajo tus propias condiciones</h2>
+        <p class="lead">
+          El día se organiza de despertar a dormir, no de medianoche a medianoche. 
+          Un flujo sobrio pensado para proteger tu tiempo más productivo.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-number">01</span>
+          <h3>Al despertar: Plan del día</h3>
+          <p>
+            Al primer desbloqueo de la mañana configuras las metas de hoy sumadas a tus hábitos fijos. 
+            Una vez confirmado, el plan <strong>solo se puede endurecer</strong>. No puedes eliminar metas sobre la marcha.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number">02</span>
+          <h3>Dispositivos bloqueados</h3>
+          <p>
+            Tanto tu PC como tu teléfono restringen las distracciones. Solo quedan accesibles las aplicaciones esenciales 
+            (llamadas, WhatsApp sin leer mensajes, autenticadores 2FA, mapas) y tus permisos limitados del día.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number">03</span>
+          <h3>Cumples tus metas clave</h3>
+          <p>
+            Lectura, estudio, deporte o tareas. Cada meta se verifica <strong>100% en local</strong> (sin subir nada a la nube) 
+            o mediante métodos físicos libres de cámara (sesiones de enfoque, anclas QR o minutos de salud).
+          </p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number">04</span>
+          <h3>Todo libre hasta dormir</h3>
+          <p>
+            Cuando completas todas tus metas "llave", el bloqueo desaparece por completo en todos tus dispositivos. 
+            Disfrutas de tu tiempo de ocio sin remordimientos hasta la hora programada de descanso.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number">05</span>
+          <h3>Modo Nocturno y Sueño</h3>
+          <p>
+            1 hora antes de dormir la pantalla activa el look Nocturno (ámbar cálido que protege tu melatonina). 
+            Al llegar la hora de dormir: solo llamadas entrantes. Tus dispositivos descansan contigo.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verificación Local sin Cámara en la Nube -->
+  <section id="verificacion" style="background: var(--chrome);">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">VERIFICACIÓN HONESTA</span>
+        <h2>Comprobación de metas 100% en tu dispositivo</h2>
+        <p class="lead">
+          Tú eliges cómo validar cada meta. Nunca se graban fotos ni videos en disco, y el componente de cámara 
+          <strong>no tiene permiso a Internet</strong> impuesto a nivel de sistema operativo.
+        </p>
+      </div>
+
+      <div class="recipes-tabs" role="tablist">
+        <button class="tab-btn active" onclick="switchRecipeTab('sin-camara', this)" role="tab" aria-selected="true">
+          🌱 Métodos sin cámara (100% offline)
+        </button>
+        <button class="tab-btn" onclick="switchRecipeTab('con-camara', this)" role="tab" aria-selected="false">
+          📷 Métodos con visión en RAM
+        </button>
+      </div>
+
+      <!-- Tab 1: Sin Cámara -->
+      <div class="tab-panel active" id="panel-sin-camara">
+        <div class="card">
+          <div style="font-size: 2rem; margin-bottom: 12px;">💻</div>
+          <h3>Sesión de Enfoque en PC o Móvil</h3>
+          <p class="muted" style="margin-top: 8px;">
+            Define las aplicaciones permitidas para la tarea (por ejemplo: Word, VS Code y un aula virtual). 
+            El temporizador suma minutos productivos mientras bloquea el resto del sistema.
+          </p>
+          <div style="margin-top: 16px;">
+            <span class="chip">Ideal para: Trabajo y Estudio</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size: 2rem; margin-bottom: 12px;">📍</div>
+          <h3>Anclas Físicas con QR</h3>
+          <p class="muted" style="margin-top: 8px;">
+            Imprime y pega un código QR en tu gimnasio, escritorio o biblioteca. Para iniciar o certificar tu hábito 
+            debes escanear físicamente el código en el lugar acordado.
+          </p>
+          <div style="margin-top: 16px;">
+            <span class="chip">Ideal para: Salir de la cama y deporte</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size: 2rem; margin-bottom: 12px;">⌚</div>
+          <h3>Salud y Deporte (HealthKit / Health Connect)</h3>
+          <p class="muted" style="margin-top: 8px;">
+            Conecta los datos locales de tu pulsera o reloj inteligente. 20 minutos de carrera o entrenamiento 
+            detectados por tu sistema operativo validan la meta automáticamente sin intermediarios.
+          </p>
+          <div style="margin-top: 16px;">
+            <span class="chip">Ideal para: Ejercicio y pasos diarios</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Con Visión en RAM -->
+      <div class="tab-panel" id="panel-con-camara">
+        <div class="card">
+          <div style="font-size: 2rem; margin-bottom: 12px;">📖</div>
+          <h3>Presencia de Lectura & OCR de Páginas</h3>
+          <p class="muted" style="margin-top: 8px;">
+            Verifica que mantienes la mirada en el libro y reconoce el número de página mediante OCR local. 
+            El fotograma se procesa en memoria RAM durante milisegundos y se destruye inmediatamente.
+          </p>
+          <div style="margin-top: 16px;">
+            <span class="chip">Cero almacenamiento de imágenes</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size: 2rem; margin-bottom: 12px;">🧘</div>
+          <h3>Conteo de Repeticiones por Pose</h3>
+          <p class="muted" style="margin-top: 8px;">
+            Algoritmo esquelético en el dispositivo que cuenta flexiones o sentadillas en tiempo real. 
+            No hay reconocimiento facial ni almacenamiento: solo el recuento matemático de articulaciones.
+          </p>
+          <div style="margin-top: 16px;">
+            <span class="chip">Algoritmo local sin red</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size: 2rem; margin-bottom: 12px;">🧠</div>
+          <h3>Resumen Calificado con IA en Dispositivo</h3>
+          <p class="muted" style="margin-top: 8px;">
+            Escribe o dicta lo que acabas de aprender. Modelos locales (como Gemini Nano vía AICore o Apple on-device) 
+            evalúan la coherencia y profundidad del resumen sin conectarse a internet.
+          </p>
+          <div style="margin-top: 16px;">
+            <span class="chip">Evaluación privada en tu chip</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacidad Radical: Tabla Comparativa -->
+  <section id="privacidad">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">CONTRATO DE PRIVACIDAD</span>
+        <h2>Seguridad real frente a promesas vacías</h2>
+        <p class="lead">
+          La inmensa mayoría de apps de productividad te cobran suscripciones mensuales mientras recolectan tus datos de navegación. 
+          ProcastinatiOFF es técnicamente incapaz de espiarte.
+        </p>
+      </div>
+
+      <div class="table-container">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th style="width: 32%;">Característica</th>
+              <th class="col-highlight" style="width: 34%;">ProcastinatiOFF</th>
+              <th style="width: 34%;">Bloqueadores Comerciales (Opal, Freedom...)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Cuentas y registro</strong></td>
+              <td class="col-highlight"><span class="check-yes">✓ Cero cuentas</span> (solo claves criptográficas locales)</td>
+              <td><span class="check-no">✗ Obligatorio</span> email, teléfono o Google/Apple login</td>
+            </tr>
+            <tr>
+              <td><strong>Servidores en la nube</strong></td>
+              <td class="col-highlight"><span class="check-yes">✓ Sin servidores</span> (P2P y Wi-Fi LAN directo)</td>
+              <td><span class="check-no">✗ Nube propietaria</span> (AWS / GCP con bases de datos)</td>
+            </tr>
+            <tr>
+              <td><strong>Telemetría y analítica</strong></td>
+              <td class="col-highlight"><span class="check-yes">✓ Cero SDKs</span> (sin Firebase, Mixpanel ni trackers)</td>
+              <td><span class="check-no">✗ Rastreadores</span> publicitarios y analítica de uso</td>
+            </tr>
+            <tr>
+              <td><strong>Cámara y fotos de verificación</strong></td>
+              <td class="col-highlight"><span class="check-yes">✓ En RAM milisegundos</span> (app sin permiso de Internet)</td>
+              <td><span class="check-no">✗ Subidas a servidores</span> para procesar en la nube</td>
+            </tr>
+            <tr>
+              <td><strong>Sincronización multidispositivo</strong></td>
+              <td class="col-highlight"><span class="check-yes">✓ Cifrado Ed25519 + age</span> (solo tus dispositivos tienen llave)</td>
+              <td><span class="check-no">✗ Datos legibles</span> en servidores de la compañía</td>
+            </tr>
+            <tr>
+              <td><strong>Destrucción de datos</strong></td>
+              <td class="col-highlight"><span class="check-yes">✓ Crypto-shredding</span> con 1 botón destruye todas las claves</td>
+              <td><span class="check-no">✗ Solicitudes manuales</span> de borrado en base de datos</td>
+            </tr>
+            <tr>
+              <td><strong>Licencia y auditoría</strong></td>
+              <td class="col-highlight"><span class="check-yes">✓ Código abierto (MPL-2.0)</span> y builds reproducibles</td>
+              <td><span class="check-no">✗ Código cerrado</span> e imposible de auditar</td>
+            </tr>
+            <tr>
+              <td><strong>Coste para el usuario</strong></td>
+              <td class="col-highlight"><span class="check-yes">✓ 100% Gratis y Libre</span> para siempre</td>
+              <td><span class="check-no">✗ 40€ - 100€ al año</span> en suscripciones recurrentes</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reglas Anti-Impulso y Autorización -->
+  <section id="anti-impulso" style="background: var(--chrome);">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">COMPROMISO REAL</span>
+        <h2>Diseñado para vencer tus propios trucos mentales</h2>
+        <p class="lead">
+          Cualquier bloqueador que puedes desactivar con 2 clics es inútil en un momento de debilidad. 
+          ProcastinatiOFF aplica asimetría temporal y fricción deliberada.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 48px;">
+        <div class="card" style="border-left: 4px solid var(--accent);">
+          <h3>Asimetría temporal anti-trampas</h3>
+          <p class="muted" style="margin-top: 10px;">
+            <strong>Endurecer reglas:</strong> Añadir más metas, reducir pases o adelantar la hora de dormir se aplica 
+            <span style="color: var(--accent); font-weight: 700;">de forma inmediata</span> y sin pedir autorizaciones.
+          </p>
+          <p class="muted" style="margin-top: 8px;">
+            <strong>Relajar reglas:</strong> Eliminar una meta, pedir más permisos o retrasar la hora de dormir 
+            <span style="color: var(--warning); font-weight: 700;">solo tiene efecto a partir de mañana</span>, salvo que tu contacto de confianza o tutor lo autoricen hoy.
+          </p>
+        </div>
+
+        <div class="card" style="border-left: 4px solid var(--danger);">
+          <h3>Botón de emergencia ("Romper el cristal")</h3>
+          <p class="muted" style="margin-top: 10px;">
+            Nunca te quedarás incomunicado. Tienes siempre a mano un botón que libera todo durante 15 minutos. 
+            Sin embargo, te exige:
+          </p>
+          <ul style="margin: 10px 0 0 20px; font-size: 0.9rem; color: var(--muted);">
+            <li>Esperar una cuenta atrás consciente de 60 segundos.</li>
+            <li>Escribir con el teclado el motivo de la emergencia.</li>
+            <li>Queda registrado y descuenta permisos del día siguiente.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-header" style="margin-bottom: 24px;">
+        <h3 style="font-size: 1.4rem;">5 Métodos para autorizar cambios</h3>
+        <p class="muted" style="font-size: 0.95rem;">Tú eliges quién y cómo custodia las llaves de tu concentración.</p>
+      </div>
+
+      <div class="methods-grid">
+        <div class="method-card">
+          <span class="method-number">1</span>
+          <h4>PIN o Contraseña</h4>
+          <p>PIN numérico (≥ 6 dígitos) o contraseña compleja guardada mediante hash Argon2id con retardo exponencial ante intentos fallidos.</p>
+        </div>
+
+        <div class="method-card">
+          <span class="method-number">2</span>
+          <h4>Biometría del Sistema</h4>
+          <p>Huella dactilar o rostro gestionado por el sistema operativo. La app nunca toca tus datos biométricos.</p>
+        </div>
+
+        <div class="method-card">
+          <span class="method-number">3</span>
+          <h4>Contacto de Confianza</h4>
+          <p>Un amigo o pareja aprueba tus excepciones desde su móvil. Para desvincularlo sin su permiso debes esperar 7 días.</p>
+        </div>
+
+        <div class="method-card">
+          <span class="method-number">4</span>
+          <h4>Tutor Parental</h4>
+          <p>Para menores. Panel espejo: el menor ve exactamente lo que ve el tutor (sin espionaje de chats ni historial web).</p>
+        </div>
+
+        <div class="method-card">
+          <span class="method-number">5</span>
+          <h4>Patrón Gestual</h4>
+          <p>Patrón visual de conexión de puntos en cuadrícula (mínimo 4-6 puntos) para desbloqueo ágil pero reflexivo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Descargas y Plataformas -->
+  <section id="descargas">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">BINARIOS DISPONIBLES</span>
+        <h2>Instala ProcastinatiOFF v0.1.0</h2>
+        <p class="lead">
+          Descarga directa de instaladores para tus equipos. Cero telemetría, código 100% auditable y firmas verificables.
+        </p>
+      </div>
+
+      <div class="download-grid">
+        <!-- Windows Installer -->
+        <div class="download-card featured">
+          <span class="featured-ribbon">Listo para usar</span>
+          <div class="os-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
+            <span>Windows</span>
+          </div>
+          <p class="muted" style="font-size: 0.9rem;">
+            Instalador NSIS para Windows 10 y 11 (64-bit). Incluye servicio en segundo plano, verificador seguro AppContainer e interfaz gráfica Tauri/Svelte.
+          </p>
+          <a href="downloads/ProcastinatiOFF_0.1.0_x64-setup.exe" class="btn btn-primary" download>
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Descargar Instalador .exe (12.4 MB)
+          </a>
+          <div class="download-meta">
+            <span>Versión: 0.1.0 · x64</span>
+            <div class="sha-box">
+              <span id="sha-win">76a622787578bdf754e8a87f078fe2fe8f7caaa74ed62b81284ace01ee251d76</span>
+              <button class="btn-copy-sha" onclick="copySha('sha-win', this)">Copiar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Linux Deb -->
+        <div class="download-card">
+          <div class="os-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+            <span>Linux (Debian / Ubuntu)</span>
+          </div>
+          <p class="muted" style="font-size: 0.9rem;">
+            Paquetes .deb listos para arquitecturas AMD64. Interfaz GTK/WebKit con servicio systemd, nftables y fanotify.
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <a href="downloads/ProcastinatiOFF_0.1.0_amd64.deb" class="btn btn-secondary" download>
+              Descargar App GUI .deb (4.8 MB)
+            </a>
+            <a href="downloads/procastinatioff-agent_0.1.0-1_amd64.deb" class="btn btn-tonal" download>
+              Descargar Daemon Agente .deb (5.6 MB)
+            </a>
+          </div>
+          <div class="download-meta">
+            <span>Checksum App:</span>
+            <div class="sha-box">
+              <span id="sha-deb">064ed8d654fa0989cfefa8cf0bf5187566b86ce256c6b9af81f6724a0a0c79e2</span>
+              <button class="btn-copy-sha" onclick="copySha('sha-deb', this)">Copiar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Android & Apple -->
+        <div class="download-card">
+          <div class="os-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <span>Móviles (Android / iOS)</span>
+          </div>
+          <p class="muted" style="font-size: 0.9rem;">
+            <strong>Android:</strong> Jetpack Compose + servicio de accesibilidad + VPN local para filtrado DNS. Publicación próxima en F-Droid y APK libre.
+          </p>
+          <p class="muted" style="font-size: 0.9rem;">
+            <strong>Apple (iOS / macOS):</strong> Implementación con Screen Time API (FamilyControls) y Endpoint Security en proceso.
+          </p>
+          <a href="https://github.com/AngelHerreraZe/procastinatioff" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="margin-top: auto;">
+            Ver repositorio en GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" style="background: var(--chrome);">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">PREGUNTAS FRECUENTES</span>
+        <h2>Todo claro y sin letra pequeña</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>¿Qué ocurre si tengo una urgencia médica o familiar?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            Las llamadas telefónicas normales y de emergencia nunca se bloquean en ningún estado. Además, cuentas con una lista esencial ampliable (apps bancarias, autenticadores 2FA, apps de glucosa/salud) y un botón de emergencia ("romper el cristal") que libera 15 minutos en cualquier momento.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>¿Por qué sincroniza por red local (LAN) en lugar de usar servidores?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            Porque la mejor forma de proteger tus datos es no tenerlos en ningún servidor ajeno. Tus dispositivos se descubren en la misma red Wi-Fi de tu casa mediante mDNS y se comunican directamente a través de QUIC con cifrado simétrico Ed25519 y age. Si no hay conexión o estás fuera de casa, puedes usar códigos de aprobación sin conexión de 10 caracteres.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>¿Es 100% imposible de saltar en un ordenador del que soy administrador?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            Siendo honestos: en una máquina de la que tienes acceso root o Administrador total, ningún software del planeta es 100% invulnerable (siempre podrías reiniciar en modo seguro o formatear el disco). El objetivo de ProcastinatiOFF no es ganar una guerra contra un hacker, sino hacer que saltarte el bloqueo sea <strong>lento, costoso y visible</strong>, desactivando por completo el impulso compulsivo de abrir redes sociales o perder el tiempo.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>¿Cómo funciona el modo familiar para menores? ¿Es una app espía?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            Rotundamente no. ProcastinatiOFF rechaza el espionaje por diseño: no incluye keylogger, no lee conversaciones de WhatsApp, no rastrea geolocalización por GPS ni guarda historial de búsqueda. El tutor dispone de un "panel espejo": el menor ve en su pantalla con total transparencia exactamente la misma información que ve el tutor (metas completadas y número de incidencias).
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>¿Cómo puedo eliminar todos mis datos si decido dejar de usar la app?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            En los ajustes de cada dispositivo existe la función <em>"Borrar todos mis datos"</em>. Esta acción destruye criptográficamente todas las claves locales (crypto-shredding) y sobrescribe la base de datos SQLCipher, dejando cualquier información previa totalmente irrecuperable.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner Final -->
+  <section style="padding: 90px 0; text-align: center;">
+    <div class="container" style="max-width: 800px;">
+      <h2 style="font-size: clamp(2rem, 3.5vw, 2.75rem); margin-bottom: 16px;">
+        Empieza hoy a ser dueño de tus horas.
+      </h2>
+      <p class="lead" style="margin-bottom: 32px;">
+        Descarga ProcastinatiOFF de manera libre, sin dar tu correo y sin pagar mensualidades.
+      </p>
+      <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
+        <a href="#descargas" class="btn btn-lg btn-primary">
+          Descargar ahora gratis
+        </a>
+        <a href="https://github.com/AngelHerreraZe/procastinatioff" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-secondary">
+          Explorar código fuente (MPL-2.0)
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; color: var(--text);">
+            <img src="logo.png" alt="Logo" width="28" height="28" style="border-radius: 6px;">
+            <span>ProcastinatiOFF</span>
+          </div>
+          <p>
+            Bloqueador de distracciones por compromiso (commitment device) de código abierto y privacidad radical.
+          </p>
+          <p class="num" style="font-size: 0.8rem;">
+            Licencia Mozilla Public License 2.0 (MPL-2.0)
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Producto</h5>
+          <ul>
+            <li><a href="#como-funciona">El ciclo del día</a></li>
+            <li><a href="#verificacion">Verificación local</a></li>
+            <li><a href="#anti-impulso">Reglas anti-impulso</a></li>
+            <li><a href="#simulador">Simulador en vivo</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Privacidad & Seguridad</h5>
+          <ul>
+            <li><a href="#privacidad">Contrato de privacidad</a></li>
+            <li><a href="https://github.com/AngelHerreraZe/procastinatioff/blob/main/PRIVACY.md">PRIVACY.md (Técnico)</a></li>
+            <li><a href="https://github.com/AngelHerreraZe/procastinatioff/blob/main/SECURITY.md">SECURITY.md (Auditoría)</a></li>
+            <li><a href="https://github.com/AngelHerreraZe/procastinatioff/blob/main/DESIGN.md">DESIGN.md (Tokens)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Desarrollo</h5>
+          <ul>
+            <li><a href="https://github.com/AngelHerreraZe/procastinatioff" target="_blank" rel="noopener noreferrer">Repositorio GitHub</a></li>
+            <li><a href="https://github.com/AngelHerreraZe/procastinatioff/blob/main/PLAN_MAESTRO.md">Plan Maestro</a></li>
+            <li><a href="https://github.com/AngelHerreraZe/procastinatioff/blob/main/REPRODUCING.md">Builds reproducibles</a></li>
+            <li><a href="#descargas">Checksums SHA-256</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          © 2026 ProcastinatiOFF Project. Sin servidores, sin seguimiento, sin compromisos con terceros.
+        </div>
+        <div class="num" style="display: flex; gap: 16px;">
+          <span>Estado del núcleo: v0.1.0 (Rust)</span>
+          <span>WCAG 2.2 AA Conforme</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript logic -->
+  <script>
+    // -------------------------------------------------------------
+    // 1. Live Theme Toggle (Calma vs Nocturno)
+    // -------------------------------------------------------------
+    const htmlElem = document.documentElement;
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+
+    function applyTheme(theme) {
+      htmlElem.setAttribute('data-theme', theme);
+      if (theme === 'nocturno') {
+        themeIcon.textContent = '🌙';
+        themeLabel.textContent = 'Modo Nocturno';
+      } else {
+        themeIcon.textContent = '☀️';
+        themeLabel.textContent = 'Modo Calma';
+      }
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      const current = htmlElem.getAttribute('data-theme') || 'calma';
+      const next = current === 'calma' ? 'nocturno' : 'calma';
+      applyTheme(next);
+    });
+
+    // -------------------------------------------------------------
+    // 2. Interactive Mockup Simulation Engine
+    // -------------------------------------------------------------
+    let mockupState = 'BLOQUEADO';
+    let goal1Minutes = 12;
+    let goal2Minutes = 0;
+    let passesLeft = 2;
+
+    function renderMockup() {
+      const statusTitle = document.getElementById('mockupStatusTitle');
+      const statusSubtitle = document.getElementById('mockupStatusSubtitle');
+      const stateBadge = document.getElementById('mockupStateBadge');
+      const statusIcon = document.getElementById('mockupStatusIcon');
+
+      // Update active control pill
+      document.querySelectorAll('.state-pill-btn').forEach(btn => {
+        if (btn.textContent.trim().toUpperCase() === mockupState) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      if (mockupState === 'BLOQUEADO') {
+        let left = (goal1Minutes < 30 ? 1 : 0) + (goal2Minutes < 20 ? 1 : 0);
+        if (left === 0) {
+          mockupState = 'LIBRE';
+          renderMockup();
+          return;
+        }
+        statusTitle.textContent = `Bloqueado · faltan ${left} meta${left > 1 ? 's' : ''}`;
+        statusSubtitle.textContent = 'Completa tus metas clave para desbloquear todas las aplicaciones hasta la hora de dormir.';
+        stateBadge.textContent = 'BLOQUEADO';
+        stateBadge.className = 'badge badge-pending';
+        statusIcon.innerHTML = `<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
+      } 
+      else if (mockupState === 'ENFOQUE') {
+        statusTitle.textContent = 'Enfoque: Leer libro (18 min restantes)';
+        statusSubtitle.textContent = 'Solo permitidas: aplicación de lectura y visor de notas. Notificaciones silenciadas.';
+        stateBadge.textContent = 'ENFOQUE';
+        stateBadge.className = 'badge badge-unlocks';
+        statusIcon.innerHTML = `<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`;
+      }
+      else if (mockupState === 'PERMISO') {
+        statusTitle.textContent = 'Pase activo · 04:32 min restantes';
+        statusSubtitle.textContent = 'Todas las aplicaciones disponibles temporalmente. El tiempo se sincroniza entre tus equipos.';
+        stateBadge.textContent = 'PASE ACTIVO';
+        stateBadge.className = 'badge badge-pending';
+        statusIcon.innerHTML = `<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`;
+      }
+      else if (mockupState === 'LIBRE') {
+        statusTitle.textContent = 'Libre hasta las 22:30';
+        statusSubtitle.textContent = '¡Todas las metas clave del día están cumplidas! Tus pantallas están libres sin culpa.';
+        stateBadge.textContent = 'LIBRE';
+        stateBadge.className = 'badge badge-done';
+        statusIcon.innerHTML = `<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`;
+      }
+      else if (mockupState === 'DORMIR') {
+        statusTitle.textContent = 'Hora de dormir · solo llamadas';
+        statusSubtitle.textContent = 'Descanso activo hasta las 07:00 a. m. Llamadas de emergencia garantizadas.';
+        stateBadge.textContent = 'DORMIR';
+        stateBadge.className = 'badge badge-habit';
+        statusIcon.innerHTML = `<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+      }
+    }
+
+    function setSimState(state) {
+      mockupState = state;
+      if (state === 'DORMIR') {
+        applyTheme('nocturno');
+      }
+      renderMockup();
+    }
+
+    function advanceGoal1() {
+      if (goal1Minutes < 30) {
+        goal1Minutes = Math.min(30, goal1Minutes + 10);
+        const pct = Math.round((goal1Minutes / 30) * 100);
+        document.getElementById('goal1Bar').style.width = pct + '%';
+        document.getElementById('goal1Text').textContent = `${goal1Minutes} de 30 min`;
+        if (goal1Minutes >= 30) {
+          document.getElementById('btnGoal1Action').textContent = 'Cumplida ✓';
+          document.getElementById('btnGoal1Action').disabled = true;
+          document.getElementById('btnGoal1Action').className = 'btn btn-sm btn-secondary';
+        }
+        renderMockup();
+      }
+    }
+
+    function advanceGoal2() {
+      if (goal2Minutes < 20) {
+        goal2Minutes = 20;
+        document.getElementById('goal2Bar').style.width = '100%';
+        document.getElementById('goal2Text').textContent = '20 de 20 min';
+        document.getElementById('btnGoal2Action').textContent = 'Cumplida ✓';
+        document.getElementById('btnGoal2Action').disabled = true;
+        renderMockup();
+      }
+    }
+
+    function useMockupPass() {
+      if (passesLeft > 0) {
+        passesLeft--;
+        document.getElementById('mockupPassesChip').textContent = `🎟️ ${passesLeft} de 3 permisos (5 min)`;
+        setSimState('PERMISO');
+      } else {
+        alert('Has agotado los pases de 5 min para hoy. Cualquier ampliación rige a partir de mañana.');
+      }
+    }
+
+    // -------------------------------------------------------------
+    // 3. Tab Switcher for Verification Recipes
+    // -------------------------------------------------------------
+    function switchRecipeTab(tabId, clickedBtn) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      clickedBtn.classList.add('active');
+
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      const activePanel = document.getElementById('panel-' + tabId);
+      if (activePanel) activePanel.classList.add('active');
+    }
+
+    // -------------------------------------------------------------
+    // 4. Copy SHA-256 helper
+    // -------------------------------------------------------------
+    function copySha(elemId, btn) {
+      const text = document.getElementById(elemId).textContent.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = btn.textContent;
+        btn.textContent = 'Copiado ✓';
+        setTimeout(() => {
+          btn.textContent = originalText;
+        }, 2000);
+      });
+    }
+
+    // -------------------------------------------------------------
+    // 5. FAQ Accordion
+    // -------------------------------------------------------------
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.parentElement;
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!isOpen) {
+          item.classList.add('open');
+        }
+      });
+    });
+
+    // Auto-update mockup clock
+    function updateClock() {
+      const now = new Date();
+      let hours = now.getHours();
+      let minutes = now.getMinutes();
+      let ampm = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12 || 12;
+      minutes = minutes < 10 ? '0' + minutes : minutes;
+      const str = `${hours}:${minutes} ${ampm}`;
+      const elem = document.getElementById('mockupClock');
+      if (elem) elem.textContent = str;
+    }
+    setInterval(updateClock, 30000);
+    updateClock();
+  </script>
+</body>
+</html>
