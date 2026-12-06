@@ -330,9 +330,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 32px;
       height: 72px;
     }
     .brand-link {
+      flex-shrink: 0;
+      white-space: nowrap;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -349,19 +352,21 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
       list-style: none;
     }
     .nav-links a {
       color: var(--muted);
       font-size: 0.925rem;
       font-weight: 500;
+      white-space: nowrap;
       transition: color 150ms ease;
     }
     .nav-links a:hover {
       color: var(--accent);
     }
     .nav-actions {
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -375,12 +380,20 @@
       background: var(--chrome);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 6px 14px;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      padding: 0;
       border-radius: var(--radius-btn);
       font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 180ms ease;
+    }
+    #themeLabel { display: none; }
+    .theme-toggle-btn .icon { width: 18px; height: 18px; }
+    @media (max-width: 1100px) {
+      .nav-links { display: none; }
     }
     .theme-toggle-btn:hover {
       border-color: var(--accent);
@@ -1062,11 +1075,41 @@
         animation: none !important;
       }
     }
+    .icon {
+      width: 1.1em; height: 1.1em; flex-shrink: 0; vertical-align: -0.15em;
+      fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .icon-tile {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 48px; height: 48px; margin-bottom: 16px;
+      border-radius: 12px; background: var(--accent-soft); color: var(--accent);
+      font-size: 1.4rem;
+    }
+    .tab-btn { display: inline-flex; align-items: center; gap: 8px; }
   </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7332070250644949"
      crossorigin="anonymous"></script>
 </head>
 <body>
+  <!-- Iconos (estilo Lucide/Feather, stroke currentColor) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+      <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 0 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 0 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/><path d="M13 5v2M13 17v2M13 11v2"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+      <symbol id="i-apple" viewBox="0 0 24 24"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06z"/><path d="M10 2c1 .5 2 2 2 5"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+      <symbol id="i-camera-off" viewBox="0 0 24 24"><path d="M1 1l22 22M21 21H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3m3-3h6l2 3h4a2 2 0 0 1 2 2v9.34M15 13a3 3 0 1 1-4.24-4.24"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3M21 21v.01M12 7v3a2 2 0 0 1-2 2H7M3 12h.01M12 3h.01M12 16v.01M16 12h1M21 12v.01M12 21v-1"/></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+    </defs>
+  </svg>
 
   <!-- Header -->
   <header class="site-header">
@@ -1088,8 +1131,8 @@
 
       <div class="nav-actions">
         <!-- Interactive Theme Switcher -->
-        <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Cambiar entre modo Calma y Nocturno">
-          <span id="themeIcon">☀️</span>
+        <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Cambiar entre modo Calma y Nocturno" title="Cambiar tema">
+          <span id="themeIcon" style="display:inline-flex"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></span>
           <span id="themeLabel">Modo Calma</span>
         </button>
 
@@ -1170,8 +1213,8 @@
                   Completa tus metas clave para desbloquear todas las aplicaciones hasta la hora de dormir.
                 </p>
                 <div class="status-chips">
-                  <span class="chip num">🌙 Dormir a las 22:30</span>
-                  <span class="chip num" id="mockupPassesChip">🎟️ 2 de 3 permisos (5 min)</span>
+                  <span class="chip num"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg> Dormir a las 22:30</span>
+                  <span class="chip num" id="mockupPassesChip"><svg class="icon" aria-hidden="true"><use href="#i-ticket"/></svg> 2 de 3 permisos (5 min)</span>
                 </div>
               </div>
             </div>
@@ -1182,7 +1225,7 @@
               <div class="goal-row" id="goalRow1">
                 <div class="goal-top">
                   <div class="goal-meta-left">
-                    <span class="goal-name">📖 Leer libro</span>
+                    <span class="goal-name"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg> Leer libro</span>
                     <span class="badge badge-unlocks">Desbloquea</span>
                   </div>
                   <button class="btn btn-sm btn-tonal" id="btnGoal1Action" onclick="advanceGoal1()">
@@ -1201,7 +1244,7 @@
               <div class="goal-row" id="goalRow2">
                 <div class="goal-top">
                   <div class="goal-meta-left">
-                    <span class="goal-name">🏃 Ejercicio</span>
+                    <span class="goal-name"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg> Ejercicio</span>
                     <span class="badge badge-unlocks">Desbloquea</span>
                   </div>
                   <button class="btn btn-sm btn-secondary" id="btnGoal2Action" onclick="advanceGoal2()">
@@ -1220,7 +1263,7 @@
               <div class="goal-row" id="goalRow3">
                 <div class="goal-top">
                   <div class="goal-meta-left">
-                    <span class="goal-name">🥗 Comer sano</span>
+                    <span class="goal-name"><svg class="icon" aria-hidden="true"><use href="#i-apple"/></svg> Comer sano</span>
                     <span class="badge badge-habit">Hábito</span>
                   </div>
                   <span class="badge badge-pending">1 de 2</span>
@@ -1237,10 +1280,10 @@
             <!-- Actions in Mockup -->
             <div style="display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-top: 4px;">
               <button class="btn btn-secondary btn-sm" onclick="useMockupPass()">
-                🎟️ Usar pase de 5 min
+                <svg class="icon" aria-hidden="true"><use href="#i-ticket"/></svg> Usar pase de 5 min
               </button>
               <button class="btn btn-danger-text btn-sm" onclick="alert('Botón de emergencia consciente: Requiere espera de 60 segundos y escribir motivo. No se bloquea para emergencias reales.')">
-                ⚠️ Emergencia (15 min)
+                <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg> Emergencia (15 min)
               </button>
             </div>
 
@@ -1359,17 +1402,17 @@
 
       <div class="recipes-tabs" role="tablist">
         <button class="tab-btn active" onclick="switchRecipeTab('sin-camara', this)" role="tab" aria-selected="true">
-          🌱 Métodos sin cámara (100% offline)
+          <svg class="icon" aria-hidden="true"><use href="#i-camera-off"/></svg> Métodos sin cámara (100% offline)
         </button>
         <button class="tab-btn" onclick="switchRecipeTab('con-camara', this)" role="tab" aria-selected="false">
-          📷 Métodos con visión en RAM
+          <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg> Métodos con visión en RAM
         </button>
       </div>
 
       <!-- Tab 1: Sin Cámara -->
       <div class="tab-panel active" id="panel-sin-camara">
         <div class="card">
-          <div style="font-size: 2rem; margin-bottom: 12px;">💻</div>
+          <div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg></div>
           <h3>Sesión de Enfoque en PC o Móvil</h3>
           <p class="muted" style="margin-top: 8px;">
             Define las aplicaciones permitidas para la tarea (por ejemplo: Word, VS Code y un aula virtual). 
@@ -1381,7 +1424,7 @@
         </div>
 
         <div class="card">
-          <div style="font-size: 2rem; margin-bottom: 12px;">📍</div>
+          <div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-qr"/></svg></div>
           <h3>Anclas Físicas con QR</h3>
           <p class="muted" style="margin-top: 8px;">
             Imprime y pega un código QR en tu gimnasio, escritorio o biblioteca. Para iniciar o certificar tu hábito 
@@ -1408,7 +1451,7 @@
       <!-- Tab 2: Con Visión en RAM -->
       <div class="tab-panel" id="panel-con-camara">
         <div class="card">
-          <div style="font-size: 2rem; margin-bottom: 12px;">📖</div>
+          <div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></div>
           <h3>Presencia de Lectura & OCR de Páginas</h3>
           <p class="muted" style="margin-top: 8px;">
             Verifica que mantienes la mirada en el libro y reconoce el número de página mediante OCR local. 
@@ -1420,7 +1463,7 @@
         </div>
 
         <div class="card">
-          <div style="font-size: 2rem; margin-bottom: 12px;">🧘</div>
+          <div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg></div>
           <h3>Conteo de Repeticiones por Pose</h3>
           <p class="muted" style="margin-top: 8px;">
             Algoritmo esquelético en el dispositivo que cuenta flexiones o sentadillas en tiempo real. 
@@ -1432,7 +1475,7 @@
         </div>
 
         <div class="card">
-          <div style="font-size: 2rem; margin-bottom: 12px;">🧠</div>
+          <div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg></div>
           <h3>Resumen Calificado con IA en Dispositivo</h3>
           <p class="muted" style="margin-top: 8px;">
             Escribe o dicta lo que acabas de aprender. Modelos locales (como Gemini Nano vía AICore o Apple on-device) 
@@ -1470,43 +1513,43 @@
           <tbody>
             <tr>
               <td><strong>Cuentas y registro</strong></td>
-              <td class="col-highlight"><span class="check-yes">✓ Cero cuentas</span> (solo claves criptográficas locales)</td>
-              <td><span class="check-no">✗ Obligatorio</span> email, teléfono o Google/Apple login</td>
+              <td class="col-highlight"><span class="check-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Cero cuentas</span> (solo claves criptográficas locales)</td>
+              <td><span class="check-no"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Obligatorio</span> email, teléfono o Google/Apple login</td>
             </tr>
             <tr>
               <td><strong>Servidores en la nube</strong></td>
-              <td class="col-highlight"><span class="check-yes">✓ Sin servidores</span> (P2P y Wi-Fi LAN directo)</td>
-              <td><span class="check-no">✗ Nube propietaria</span> (AWS / GCP con bases de datos)</td>
+              <td class="col-highlight"><span class="check-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Sin servidores</span> (P2P y Wi-Fi LAN directo)</td>
+              <td><span class="check-no"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Nube propietaria</span> (AWS / GCP con bases de datos)</td>
             </tr>
             <tr>
               <td><strong>Telemetría y analítica</strong></td>
-              <td class="col-highlight"><span class="check-yes">✓ Cero SDKs</span> (sin Firebase, Mixpanel ni trackers)</td>
-              <td><span class="check-no">✗ Rastreadores</span> publicitarios y analítica de uso</td>
+              <td class="col-highlight"><span class="check-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Cero SDKs</span> (sin Firebase, Mixpanel ni trackers)</td>
+              <td><span class="check-no"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Rastreadores</span> publicitarios y analítica de uso</td>
             </tr>
             <tr>
               <td><strong>Cámara y fotos de verificación</strong></td>
-              <td class="col-highlight"><span class="check-yes">✓ En RAM milisegundos</span> (app sin permiso de Internet)</td>
-              <td><span class="check-no">✗ Subidas a servidores</span> para procesar en la nube</td>
+              <td class="col-highlight"><span class="check-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>En RAM milisegundos</span> (app sin permiso de Internet)</td>
+              <td><span class="check-no"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Subidas a servidores</span> para procesar en la nube</td>
             </tr>
             <tr>
               <td><strong>Sincronización multidispositivo</strong></td>
-              <td class="col-highlight"><span class="check-yes">✓ Cifrado Ed25519 + age</span> (solo tus dispositivos tienen llave)</td>
-              <td><span class="check-no">✗ Datos legibles</span> en servidores de la compañía</td>
+              <td class="col-highlight"><span class="check-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Cifrado Ed25519 + age</span> (solo tus dispositivos tienen llave)</td>
+              <td><span class="check-no"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Datos legibles</span> en servidores de la compañía</td>
             </tr>
             <tr>
               <td><strong>Destrucción de datos</strong></td>
-              <td class="col-highlight"><span class="check-yes">✓ Crypto-shredding</span> con 1 botón destruye todas las claves</td>
-              <td><span class="check-no">✗ Solicitudes manuales</span> de borrado en base de datos</td>
+              <td class="col-highlight"><span class="check-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Crypto-shredding</span> con 1 botón destruye todas las claves</td>
+              <td><span class="check-no"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Solicitudes manuales</span> de borrado en base de datos</td>
             </tr>
             <tr>
               <td><strong>Licencia y auditoría</strong></td>
-              <td class="col-highlight"><span class="check-yes">✓ Código abierto (MPL-2.0)</span> y builds reproducibles</td>
-              <td><span class="check-no">✗ Código cerrado</span> e imposible de auditar</td>
+              <td class="col-highlight"><span class="check-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Código abierto (MPL-2.0)</span> y builds reproducibles</td>
+              <td><span class="check-no"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Código cerrado</span> e imposible de auditar</td>
             </tr>
             <tr>
               <td><strong>Coste para el usuario</strong></td>
-              <td class="col-highlight"><span class="check-yes">✓ 100% Gratis y Libre</span> para siempre</td>
-              <td><span class="check-no">✗ 40€ - 100€ al año</span> en suscripciones recurrentes</td>
+              <td class="col-highlight"><span class="check-yes"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>100% Gratis y Libre</span> para siempre</td>
+              <td><span class="check-no"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>40€ - 100€ al año</span> en suscripciones recurrentes</td>
             </tr>
           </tbody>
         </table>
@@ -1701,7 +1744,7 @@
       </div>
 
       <p class="muted" style="text-align: center; margin-top: 32px; font-size: 0.9rem;">
-        ¿No puedes donar? Darle una ⭐ al <a href="https://github.com/AngelHerreraZe/procastinatioff" target="_blank" rel="noopener noreferrer">repositorio</a>,
+        ¿No puedes donar? Darle una estrella al <a href="https://github.com/AngelHerreraZe/procastinatioff" target="_blank" rel="noopener noreferrer">repositorio</a>,
         reportar errores o compartir el proyecto también ayuda muchísimo.
       </p>
     </div>
@@ -1864,10 +1907,10 @@
     function applyTheme(theme) {
       htmlElem.setAttribute('data-theme', theme);
       if (theme === 'nocturno') {
-        themeIcon.textContent = '🌙';
+        themeIcon.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>';
         themeLabel.textContent = 'Modo Nocturno';
       } else {
-        themeIcon.textContent = '☀️';
+        themeIcon.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg>';
         themeLabel.textContent = 'Modo Calma';
       }
     }
@@ -1959,7 +2002,7 @@
         document.getElementById('goal1Bar').style.width = pct + '%';
         document.getElementById('goal1Text').textContent = `${goal1Minutes} de 30 min`;
         if (goal1Minutes >= 30) {
-          document.getElementById('btnGoal1Action').textContent = 'Cumplida ✓';
+          document.getElementById('btnGoal1Action').textContent = 'Cumplida';
           document.getElementById('btnGoal1Action').disabled = true;
           document.getElementById('btnGoal1Action').className = 'btn btn-sm btn-secondary';
         }
@@ -1972,7 +2015,7 @@
         goal2Minutes = 20;
         document.getElementById('goal2Bar').style.width = '100%';
         document.getElementById('goal2Text').textContent = '20 de 20 min';
-        document.getElementById('btnGoal2Action').textContent = 'Cumplida ✓';
+        document.getElementById('btnGoal2Action').textContent = 'Cumplida';
         document.getElementById('btnGoal2Action').disabled = true;
         renderMockup();
       }
@@ -1981,7 +2024,7 @@
     function useMockupPass() {
       if (passesLeft > 0) {
         passesLeft--;
-        document.getElementById('mockupPassesChip').textContent = `🎟️ ${passesLeft} de 3 permisos (5 min)`;
+        document.getElementById('mockupPassesChip').innerHTML = `<svg class="icon" aria-hidden="true"><use href="#i-ticket"/></svg> ${passesLeft} de 3 permisos (5 min)`;
         setSimState('PERMISO');
       } else {
         alert('Has agotado los pases de 5 min para hoy. Cualquier ampliación rige a partir de mañana.');
@@ -2007,7 +2050,7 @@
       const text = document.getElementById(elemId).textContent.trim();
       navigator.clipboard.writeText(text).then(() => {
         const originalText = btn.textContent;
-        btn.textContent = 'Copiado ✓';
+        btn.textContent = 'Copiado';
         setTimeout(() => {
           btn.textContent = originalText;
         }, 2000);
